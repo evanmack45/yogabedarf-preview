@@ -284,6 +284,17 @@ for (const [tag, hsh, a] of [['low', '', { h: 0, n: 0, b: 0 }], ['mid', '#r=200'
   const items = await p.$$eval('#ch-list li', (lis) => lis.map((li) => ({ name: li.querySelector('h2').innerText, href: li.querySelector('a')?.href, src: li.querySelector('a')?.textContent, text: li.innerText })));
   const expect = ['Neck turn', 'Chest opener', 'Wrist circles', 'Ankle stretch'];
   ok(items.length === 4 && expect.every((n, i) => items[i].name.includes(n)), 'chair page lists the four default moves in order');
+  // kit hero on the chair page (Ansel, 11/28 fix)
+  const ch390 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const cp = await ch390.newPage(); await cp.goto(chUrl, { waitUntil: 'networkidle' }); await cp.waitForTimeout(800);
+  const art = await cp.$eval('.chair-hero img', (i) => ({ ok: i.complete && i.naturalWidth > 0, src: i.currentSrc || i.src, alt: i.alt, w: i.getAttribute('width'), h: i.getAttribute('height') }));
+  ok(art.ok && /hero-meter/.test(art.src) && Number(art.w) > 0 && Number(art.h) > 0 && /Bedarf gauge/.test(art.alt), 'chair kit hero is a real sized image with a descriptive alt ' + JSON.stringify(art));
+  const hr = await cp.evaluate(() => { const r = document.querySelector('.chair-hero').getBoundingClientRect(); const vw = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)), vh = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); return vw * vh / (innerWidth * innerHeight); });
+  ok(hr >= 0.35, 'chair kit hero fills ' + hr.toFixed(3) + ' of the 390x844 fold (floor 0.35)');
+  const act = await cp.evaluate(() => { const r = document.querySelector('a.toplink').getBoundingClientRect(); return { b: Math.round(r.bottom), h: Math.round(r.height) }; });
+  ok(act.b <= 844 && act.h >= 48, 'chair "Open the meter" stays in the 390 fold at 48px ' + JSON.stringify(act));
+  await ch390.close();
+
   const named = items.every((it) => /NHS|Mayo Clinic/.test(it.src || '') && /^https:\/\/www\.(nhs\.uk|mayoclinic\.org)\//.test(it.href || ''));
   ok(named, 'each move names its NHS or Mayo Clinic source and links it');
   const sm = await p.evaluate(async (u) => (await fetch(u, { cache: 'no-store' })).text(), new URL('sitemap.xml', base).href);
