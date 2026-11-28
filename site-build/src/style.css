@@ -14,10 +14,10 @@ a:hover { color: var(--redtext); }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.top { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto; padding: 14px 20px; border-bottom: 3px solid var(--ink); }
-.brand { font: 800 22px/1.2 var(--display); text-decoration: none; letter-spacing: -0.01em; }
-.brand span { color: var(--redtext); }
-.toplink { font-size: 15px; }
+.top { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto; padding: 3px 20px; border-bottom: 3px solid var(--ink); }
+.brand { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+.brand img { display: block; height: 30px; width: auto; }
+.toplink { font-size: 15px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; }
 
 .app { max-width: 1120px; margin: 0 auto; padding: 18px 20px 36px; display: grid; gap: 16px; }
 h1 { font: 800 clamp(40px, 11vw, 84px)/0.95 var(--display); margin: 0; letter-spacing: -0.02em; }
@@ -45,7 +45,7 @@ h1 { font: 800 clamp(40px, 11vw, 84px)/0.95 var(--display); margin: 0; letter-sp
 .q legend { font: 700 18px/1.2 var(--display); padding: 0; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; }
-.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; inset: -2px 0; margin: 0; cursor: pointer; }
 .chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 15px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--card); }
 .chip input:checked + span { background: var(--ink); color: var(--paper); }
 .chip input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
@@ -156,7 +156,8 @@ h1 { font: 800 clamp(40px, 11vw, 84px)/0.95 var(--display); margin: 0; letter-sp
 @media (min-width: 900px) {
   .done { grid-template-columns: 340px 1fr; gap: 48px; align-items: start; }
 }
-.why a, .about a, .foot a, .toplink, .brand { display: inline-block; min-height: 24px; padding-top: 1px; }
+.why a, .about a { display: inline-block; min-height: 24px; padding-top: 1px; }
+.foot a { display: inline-flex; align-items: center; min-height: 48px; }
 .sharepre { margin: 14px 0 4px; padding: 12px 16px; background: var(--card); border: 2px dashed var(--ink); border-radius: 12px; font-weight: 700; max-width: 34em; }
 
 /* === generated art === */
@@ -245,7 +246,7 @@ html:not(.js) .more-wrap { display: none; }
   .plan { margin: 0; }
 }
 @media (max-width: 599px) {
-  .top { padding-top: 6px; padding-bottom: 6px; }
+  .top { padding-top: 0; padding-bottom: 0; }
   .setup .meter { grid-template-columns: 104px 1fr; padding: 4px 12px; }
   .setup .meter .gauge { max-width: 104px; }
   .app { gap: 6px; }
@@ -260,7 +261,7 @@ html:not(.js) .more-wrap { display: none; }
   .setup .meter { padding: 2px 12px; }
   .setup .meter .score { font-size: 36px; }
   .q legend { font-size: 16px; line-height: 1.1; }
-  .qs .btn.go { min-height: 46px; padding-top: 12px; padding-bottom: 12px; }
+  .qs .btn.go { min-height: 48px; padding-top: 14px; padding-bottom: 14px; }
 }
 
 /* Chair stretch answer page (Compass SEO, 11/25). Does not change the home fold or hero. */
@@ -388,3 +389,5 @@ html:not(.js) .more-wrap { display: none; }
   display: inline-block;
   min-height: 24px;
 }
+
+.chair-page .foot a { min-height: 48px; }

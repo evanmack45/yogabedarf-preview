@@ -50,7 +50,7 @@ const html = `<!doctype html>
 <meta property="og:image" content="${SITE}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A big semicircular meter in green, mustard and red with a red needle in the red zone and a stylised person folded forward in front of it.">
+<meta property="og:image:alt" content="yogabedarf: Bedarf-o-Meter. A gauge from green to red with the needle on low, beside four move cards: Neck turn, Chest opener, Wrist circles, Ankle stretch.">
 <meta property="og:type" content="website">
 <link rel="preload" as="image" href="img/hero-phone.webp" imagesrcset="img/hero-phone.webp 876w, img/hero-phone-1314.webp 1314w" imagesizes="100vw" media="(max-width: 899px)">
 <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-800.webp 800w, img/hero.webp 1280w, img/hero-1920.webp 1920w" imagesizes="100vw" media="(min-width: 900px)">
@@ -60,11 +60,16 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="style.css">
 ${ldTag}
 <script>document.documentElement.classList.add('js')</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 24a12 12 0 0 1 24 0' fill='none' stroke='%23173c36' stroke-width='5'/%3E%3Cline x1='16' y1='24' x2='24' y2='12' stroke='%23e2512e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./"><span>yoga</span>bedarf</a>
+  <a class="brand" href="./"><img src="img/lockup-on-paper.svg" width="209" height="30" alt="yogabedarf"></a>
   <a class="toplink" href="#moves">The moves</a>
 </header>
 <main class="app" id="app">
@@ -220,9 +225,11 @@ const chairHTML = `<!doctype html>
 
 writeFileSync(join(out, 'index.html'), html);
 mkdirSync(join(out, 'chair-stretch-60-seconds'), { recursive: true });
-writeFileSync(join(out, 'chair-stretch-60-seconds/index.html'), chairHTML);
+// The chair page is hand-maintained (Mason 11/27): copied from src/chair-stretch.html, not generated from chairHTML above.
+copyFileSync(join(here, 'src/chair-stretch.html'), join(out, 'chair-stretch-60-seconds/index.html'));
 for (const f of ['style.css', 'app.js', 'logic.js', 'poses.js']) copyFileSync(join(here, 'src', f), join(out, f));
 mkdirSync(join(out, 'img'), { recursive: true });
+for (const f of readdirSync(join(here, 'src/brand'))) copyFileSync(join(here, 'src/brand', f), join(out, f));
 for (const f of readdirSync(join(here, 'src/img'))) copyFileSync(join(here, 'src/img', f), join(out, 'img', f));
 copyFileSync(join(here, 'src/img/og.jpg'), join(out, 'og.jpg'));
 for (const f of readdirSync(join(here, 'src/fonts'))) copyFileSync(join(here, 'src/fonts', f), join(out, 'fonts', f));
