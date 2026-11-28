@@ -218,3 +218,8 @@ Dash order 10:15 AM CT, due 3 PM. Page: https://yogabedarf.com/chair-stretch-60-
 - Passtest: no Shears passtest for Y1, so /workspace/gizmo/qa/passtest-y1.js (adapted from atl-passtest.js, pointed at the chair page). Live: exit 0. At 390: prose 17, .chair-hero 0.3555, lockup loads, kit hero is a real sized image, Open the meter in the fold, main taps 48px. Inline NHS/Mayo citations stay 24px text links, as before; the passtest checks brand, top link, footer and meter-link.
 - Shots (viewed): /workspace/gizmo/shots/kits/y1/fix2/ (local-chair, local-chair2, live-chair at 390/1280, vqa/, vqa1280/).
 - Rollback: `git revert 25849ef`.
+
+## Fix3 — Shears cut 11/28 (Sat 11/28 10:53 AM CT)
+- Chair hero recomposed to 780x600 (1.3:1): the Bedarf gauge spans the top, the four move cards sit in one row below, on the kit's paper2 ground. Built from Ansel's own site_y1.py gauge/text functions (script at /workspace/gizmo/kits/y1-hero/make.py; Ansel's kit untouched). One img with srcset 780w/1560w, width/height 780x600, object-fit cover at 390 (box 390x300 = same 1.3:1). Alt now says "above four numbered move cards". Old wide hero-meter webps removed. Text, links, Mayo/NHS sources unchanged. Commit d304d24.
+- Live: passtest-y1 PASS (prose 17/17, .chair-hero 0.3555, inked 99.4% / 99.6%, Open the meter in fold). e2e 259/259. golive-verify --gate PASS (LH 100 x4). vqa 390 + gate1280 viewed. slopcheck 0 findings.
+- Shots: /workspace/gizmo/shots/kits/y1/fix3/
