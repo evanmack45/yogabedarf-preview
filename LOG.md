@@ -190,3 +190,18 @@ Shears re-gate 12:29 PM CT: the fold safety line had no source. I kept the wordi
 Local official `measure.js` is unchanged: fold 33 / 33, total 275, words/screen at 390 102, sweep prose 28 / 28, hero 0.35545. How-tos stay below the fold at 390, 1280, and 1440.
 
 Live at `ef204a2`. Pages built `ef204a2`. Live chair HTML, CSS, home, `app.js`, and `logic.js` equal the repo. Official `measure.js` on https://yogabedarf.com/chair-stretch-60-seconds/: fold 33 / 33 (also 33 at 1440), total 275, words/screen at 390 102, sweep prose 28 / 28, hero 0.35545, tapsFail 0. How-tos stay below the fold. visual-qa-gate PASS (no P0, no P1), Lighthouse mobile 100/100/100/100, CLS 0.018, LCP 1.2s. Out: `/workspace/mason/scan-pass-qa/yoga-ef204a2/`. Fold shots (viewed): `/workspace/mason/scan-pass-shots/order-1115/yoga-ef204a2-chair-{390,1280,1440}.png`.
+
+## 2026-11-28 ~10:20 AM CT (Gizmo): Ansel brand kit wired (commits e68dd59 site, efa6fc7 e2e; live)
+
+Kit: /workspace/ansel/y1-brand (DONE 11/27).
+- Header (home and chair page): kit `lockup-on-paper` (cropped, bg removed, 209x30, alt "yogabedarf") replaces the text brand and the chair page's inline brand-mark SVG. Kit paper = site paper (#E2EADF).
+- Icons: kit favicon set + site.webmanifest via `site-build/src/brand/`; data-URI icon replaced on the home; the chair page had no icon link and now gets the same six. Meta theme-color stays #e2eadf (the header colour; the kit's #173C36 only appears in its manifest).
+- OG: kit card as `src/img/og.jpg`. Alt: "yogabedarf: Bedarf-o-Meter. A gauge from green to red with the needle on low, beside four move cards: Neck turn, Chest opener, Wrist circles, Ankle stretch." The old alt said the needle was in the red zone; the kit art is on low. Chair page now carries the same og:image:alt.
+- BUILD FIX: the chair page in docs was hand-edited by Mason (stills, hero, brand-mark, Mayo link) and `build.mjs`'s `chairHTML` was stale, so a plain rebuild would have wiped the page and `docs/img/pose-neck-turn.svg`. Now `site-build/src/chair-stretch.html` (a copy of the live page plus the kit edits) is copied by build.mjs and `pose-neck-turn.svg` lives in src/img. Checked first: a rebuild with only that change was byte-identical to docs. Edit the chair page in src/chair-stretch.html from now on.
+- Taps at 390: brand 27 -> 48, "The moves" 24 -> 48, the 9 answer chips 44 -> 48 hit area (input inset -2px, pill looks the same), Start my 60 seconds 46 -> 50, footer for-sale link -> 48 (home and chair). Header 42 -> 51 at 390 (57 at 1280, was 58). Start button bottom 823 -> 835 of 844, still in the first screen.
+- Left alone: the inline source citations (NHS, Mayo Clinic, "60-second chair stretch") stay 24px text links, as before.
+- Unchanged: hero `.intro picture` 0.4028 (home), `.chair-hero` 0.3555 (chair), fold prose 37 / 28, screens 4.44 -> 4.48. For-sale footer kept.
+- e2e: 7 new "brand kit" asserts (qa/e2e.mjs, efa6fc7). Local golive 256/0; live 256/0. golive-verify y1 --gate PASS on the second run (first run: live e2e page.goto timeout and "fetch failed" in the live check, a network blip; curl 200 in 0.09 s right after). LH 100x4, CLS 0, impeccable 1280/390 = 0.
+- visual-qa 390 + 1280 no issues; slopcheck: ban 0, em dashes 0, Vale 4, impeccable 0.
+- Shots (viewed): /workspace/gizmo/shots/kits/y1/ (before-, local-, live-fold, live-chair-fold, vqa/, vqa1280/).
+- Kit weak spots: gauge shape is generic; move names baked into the hero if the moves are renamed. Kit hero/ art not wired. Rollback: `git revert e68dd59`.
