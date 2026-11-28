@@ -205,3 +205,16 @@ Kit: /workspace/ansel/y1-brand (DONE 11/27).
 - visual-qa 390 + 1280 no issues; slopcheck: ban 0, em dashes 0, Vale 4, impeccable 0.
 - Shots (viewed): /workspace/gizmo/shots/kits/y1/ (before-, local-, live-fold, live-chair-fold, vqa/, vqa1280/).
 - Kit weak spots: gauge shape is generic; move names baked into the hero if the moves are renamed. Kit hero/ art not wired. Rollback: `git revert e68dd59`.
+
+
+## 2026-11-28 ~10:40 AM CT (Gizmo): chair page uses the Ansel kit hero (commit 25849ef, live)
+
+Dash order 10:15 AM CT, due 3 PM. Page: https://yogabedarf.com/chair-stretch-60-seconds/.
+
+- The fold hero is now the kit art from /workspace/ansel/y1-brand/hero/ (hero-meter-780x300 and 1560x600 on the phone, 1200x500 and 2400x1000 on desktop), wired in site-build/src/chair-stretch.html as a <picture> with width="1200" height="500", fetchpriority="high", a preload, and alt: "A large Bedarf gauge from green to red with the needle on low, beside four numbered move cards: Neck turn, Chest opener, Wrist circles, Ankle stretch."
+- Toy area .chair-hero stays 0.3555 at 390 (300px tall, full-bleed, object-fit: contain so the wide 2.6:1 art is not cropped). "Open the meter" stays in the fold at 48px. Fold prose 17. For-sale footer kept. Brand lockup kept.
+- At 1280 the hero sits in the left column, vertically centred beside the four stills; the image is the kit 1200x500 art, contained.
+- Live e2e 259/0 (3 new chair-hero asserts). golive-verify y1 --gate PASS (home LH 100x4, CLS 0, LCP 1.2 s). Chair-page visual-qa 390 LH 100x4, LCP 1.1 s, CLS 0.019; 1280 no issues. slopcheck on the chair page: ban 0, em dashes 0, Vale 2, impeccable 0.
+- Passtest: no Shears passtest for Y1, so /workspace/gizmo/qa/passtest-y1.js (adapted from atl-passtest.js, pointed at the chair page). Live: exit 0. At 390: prose 17, .chair-hero 0.3555, lockup loads, kit hero is a real sized image, Open the meter in the fold, main taps 48px. Inline NHS/Mayo citations stay 24px text links, as before; the passtest checks brand, top link, footer and meter-link.
+- Shots (viewed): /workspace/gizmo/shots/kits/y1/fix2/ (local-chair, local-chair2, live-chair at 390/1280, vqa/, vqa1280/).
+- Rollback: `git revert 25849ef`.
