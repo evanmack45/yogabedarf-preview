@@ -333,7 +333,7 @@ html:not(.js) .more-wrap { display: none; }
   .chair-hero img {
     width: 100%;
     height: 300px;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center center;
   }
 }
@@ -373,13 +373,10 @@ html:not(.js) .more-wrap { display: none; }
   .chair-page .chair h1 { grid-column: 2; grid-row: 1; margin-bottom: 0; }
   .chair-page .chair .safe { grid-column: 2; grid-row: 2; margin-bottom: 0; }
   .chair-page .chair-stills { grid-column: 2; grid-row: 3; }
-  .chair-page .chair-hero { align-self: stretch; display: flex; align-items: center; background: var(--paper); }
   .chair-page .chair-hero img {
     width: 100%;
     height: auto;
-    max-height: 100%;
-    object-fit: contain;
-    object-position: center center;
+    aspect-ratio: 780 / 600;
   }
   .chair-page .chair-stills img { height: 140px; }
   .chair-page .chair-list,
